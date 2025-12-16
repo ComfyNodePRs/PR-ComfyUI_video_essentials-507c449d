@@ -55,6 +55,7 @@ ComfyUI_video_essentials/
 | **Procedural Detail Restoration** | `ProceduralDetailRestoration` | V1 implementation of detail injection. Simple frequency-based restoration. | Legacy |
 | **Optical Flow Advection (EbSynth)** | `OpticalFlowAdvection` | Uses RAFT optical flow to advect (push) pixels from a source frame to target frames. | Stable |
 | **Procedural Detail Restoration V2** | `ProceduralDetailRestorationV2` | **[NEW]** Advanced restoration using Laplacian Pyramids, Optical Flow alignment, and Occlusion Masking. | **Beta / In-Dev** |
+| **Image Batch Smart Join** | `ImageBatchSmartJoin` | **[NEW]** Concatenates batches with selective trimming and crossfading to prevent temporal jumps. | **Planned** |
 
 ## 4. Feature Deep Dive: Procedural Detail Restoration V2
 
