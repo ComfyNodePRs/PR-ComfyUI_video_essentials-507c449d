@@ -3,31 +3,13 @@ import numpy as np
 import cv2
 import torch.nn.functional as F
 import torchvision.transforms.functional as TF
-from torchvision.models.optical_flow import raft_large, Raft_Large_Weights
 from comfy.utils import ProgressBar
 from enum import Enum
+from ComfyUI_video_essentials.video_essentials.utils import get_raft_model
 
 class ScaleMode(Enum):
     REFERENCE = "Reference (High Quality)"
     DRIVING = "Driving (Fast)"
-
-# Global cache for RAFT model to avoid reloading weights from disk every execution
-_RAFT_MODEL = None
-
-def get_raft_model(device):
-    global _RAFT_MODEL
-    if _RAFT_MODEL is None:
-        print("OpticalFlowAdvection: Loading RAFT model...")
-        weights = Raft_Large_Weights.DEFAULT
-        model = raft_large(weights=weights, progress=False)
-        _RAFT_MODEL = model
-    
-    # Ensure model is on the correct device
-    if next(_RAFT_MODEL.parameters()).device != device:
-        _RAFT_MODEL.to(device)
-    
-    _RAFT_MODEL.eval()
-    return _RAFT_MODEL, Raft_Large_Weights.DEFAULT.transforms()
 
 class OpticalFlowAdvection:
     @classmethod

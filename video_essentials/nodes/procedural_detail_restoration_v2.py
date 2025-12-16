@@ -1,12 +1,7 @@
 import torch
 import torch.nn.functional as F
 from comfy.utils import ProgressBar
-from .utils import LaplacianPyramid, warp_image
-
-try:
-    from .optical_flow import get_raft_model
-except ImportError:
-    pass
+from ComfyUI_video_essentials.video_essentials.utils import LaplacianPyramid, warp_image, get_raft_model
 
 class ProceduralDetailRestorationV2:
     @classmethod

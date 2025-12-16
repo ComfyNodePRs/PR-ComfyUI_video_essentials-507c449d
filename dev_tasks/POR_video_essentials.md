@@ -128,3 +128,21 @@ initial implementation ran slowly due to serial processing.
 *   **Imports:** Always use relative imports within the `video_essentials` package (e.g., `from .optical_flow import ...`).
 *   **Dependencies:** `torch`, `torchvision`, `cv2` (opencv-python).
 *   **Testing:** A standalone test block exists in `detail_restoration.py` for the Pyramid logic. Run it via `python -m ComfyUI_video_essentials.video_essentials.detail_restoration` (requires path setup) or by running the file directly if imports are handled.
+
+## 8. Best Practices
+
+### Structural Refactoring (Strangler Fig Approach)
+To prevent accidental loss of working code during structural refactors, we follow a "strangler fig" approach:
+
+1.  **Assess:** Analyze how the refactor changes the structure.
+2.  **Sidecar:** Create new files/modules alongside the existing ones.
+3.  **Copy & Shim:** 
+    *   Copy logic to the new sidecar files.
+    *   *Crucial:* Modify the old file to **import from the new file** instead of containing the logic itself. This validates the new code while keeping old paths valid.
+4.  **Structure:** Create higher-level modules and set absolute imports.
+5.  **Validate:** 
+    *   Check for **Circular Imports** (common when extracting utils).
+    *   Update `NODE_CLASS_MAPPINGS` to point to the new locations.
+    *   Verify the node loads in ComfyUI.
+6.  **Commit (Atomic):** Commit the new structure *before* deleting the old files.
+7.  **Remove:** Delete the old modules/shims only after the new structure is committed and verified.
