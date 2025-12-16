@@ -1,0 +1,20 @@
+[project]
+name = "comfyui_video_essentials"
+version = "0.1.0"
+description = "Essential video processing nodes for ComfyUI"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "opencv-python"
+]
+
+[project.urls]
+Repository = "https://github.com/yourusername/ComfyUI_video_essentials"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "Video Essentials"
+Icon = ""
